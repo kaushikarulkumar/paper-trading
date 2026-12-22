@@ -27,10 +27,12 @@ public class PriceGenerator {
     private static final BigDecimal MIN_PRICE = new BigDecimal("1.00");
 
     private final PriceRepository repository;
+    private final PricePublisher publisher;
     private final Map<String, BigDecimal> currentPrices = new HashMap<>();
 
-    public PriceGenerator(PriceRepository repository) {
+    public PriceGenerator(PriceRepository repository, PricePublisher publisher) {
         this.repository = repository;
+        this.publisher = publisher;
     }
 
     @Scheduled(fixedRate = 1000)
@@ -46,6 +48,7 @@ public class PriceGenerator {
         }
 
         repository.saveAll(batch);
+        batch.forEach(publisher::publish);
     }
 
     private BigDecimal lastKnownPrice(String symbol) {
