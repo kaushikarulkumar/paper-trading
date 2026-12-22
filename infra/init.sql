@@ -1,0 +1,4 @@
+CREATE DATABASE pricing;
+CREATE DATABASE orders;
+CREATE DATABASE execution;
+CREATE DATABASE portfolio;
